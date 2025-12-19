@@ -70,7 +70,7 @@ public:
     }
 
     int compute_shipping(double total_weight) {
-        cout << "انتخاب روش حمل (1: پیک سریع, 2: پست): ";
+        cout << "Select shipping method (1: Express courier, 2: Post): ";
         string method;
         cin >> method;
 
@@ -83,23 +83,23 @@ public:
         else if (method == "2")
             return static_cast<int>(total_weight * cost_per_kg) + post_cost;
         else {
-            cout << "عدد اشتباهی وارد کردید\n";
+            cout << "Invalid number entered\n";
             return 0;
         }
     }
 
     void print_cart() {
         if (cart.empty()) {
-            cout << "سبد خرید خالی است.\n";
+            cout << "Shopping cart is empty.\n";
             return;
         }
 
-        cout << "\nسبد خرید شما:\n";
-        cout << left << setw(20) << "نام آیتم"
-             << setw(10) << "تعداد"
-             << setw(15) << "قیمت واحد"
-             << setw(15) << "وزن کل"
-             << setw(15) << "قیمت کل" << endl;
+        cout << "\nYour shopping cart:\n";
+        cout << left << setw(20) << "Item Name"
+             << setw(10) << "Quantity"
+             << setw(15) << "Unit Price"
+             << setw(15) << "Total Weight"
+             << setw(15) << "Total Price" << endl;
 
         double subtotal = 0, total_weight = 0;
 
@@ -125,24 +125,24 @@ public:
         int shipping = compute_shipping(total_weight);
         int grand_total = subtotal + tax + shipping;
 
-        cout << "\nجمع کل: " << subtotal << " تومان\n";
-        cout << "مالیات: " << tax << " تومان\n";
-        cout << "هزینه حمل: " << shipping << " تومان\n";
-        cout << "جمع نهایی: " << grand_total << " تومان\n";
+        cout << "\nSubtotal: " << subtotal << " Toman\n";
+        cout << "Tax: " << tax << " Toman\n";
+        cout << "Shipping cost: " << shipping << " Toman\n";
+        cout << "Grand total: " << grand_total << " Toman\n";
     }
 
     void checkout() {
         print_cart();
-        cout << "\nآیا برای پرداخت آماده هستید؟ (بله/خیر): ";
+        cout << "\nAre you ready to proceed with payment? (yes/no): ";
         string confirm;
         cin >> confirm;
 
-        if (confirm == "بله") {
-            cout << "پرداخت با موفقیت انجام شد!\n";
+        if (confirm == "yes") {
+            cout << "Payment completed successfully!\n";
             cart.clear();
             save_cart();
         } else {
-            cout << "پرداخت لغو شد.\n";
+            cout << "Payment cancelled.\n";
         }
     }
 };
@@ -151,13 +151,13 @@ int main() {
     ShoppingCart cart;
 
     while (true) {
-        cout << "\n1. افزودن آیتم\n"
-             << "2. حذف آیتم\n"
-             << "3. تغییر تعداد آیتم\n"
-             << "4. مشاهده سبد خرید\n"
-             << "5. پرداخت (شبیه‌سازی)\n"
-             << "6. خروج\n"
-             << "انتخاب: ";
+        cout << "\n1. Add item\n"
+             << "2. Remove item\n"
+             << "3. Change item quantity\n"
+             << "4. View shopping cart\n"
+             << "5. Checkout (simulation)\n"
+             << "6. Exit\n"
+             << "Select: ";
 
         string choice;
         cin >> choice;
@@ -167,29 +167,29 @@ int main() {
             double price, weight;
             int qty;
 
-            cout << "نام آیتم: ";
+            cout << "Item name: ";
             cin >> name;
-            cout << "قیمت: ";
+            cout << "Price: ";
             cin >> price;
-            cout << "وزن: ";
+            cout << "Weight: ";
             cin >> weight;
-            cout << "تعداد: ";
+            cout << "Quantity: ";
             cin >> qty;
 
             cart.add_item(name, price, weight, qty);
         }
         else if (choice == "2") {
             string name;
-            cout << "نام آیتم برای حذف: ";
+            cout << "Item name to remove: ";
             cin >> name;
             cart.remove_item(name);
         }
         else if (choice == "3") {
             string name;
             int qty;
-            cout << "نام آیتم: ";
+            cout << "Item name: ";
             cin >> name;
-            cout << "تعداد جدید: ";
+            cout << "New quantity: ";
             cin >> qty;
             cart.update_qty(name, qty);
         }
@@ -200,11 +200,11 @@ int main() {
             cart.checkout();
         }
         else if (choice == "6") {
-            cout << "خروج از برنامه...\n";
+            cout << "Exiting program...\n";
             break;
         }
         else {
-            cout << "گزینه نامعتبر!\n";
+            cout << "Invalid option!\n";
         }
     }
     return 0;
